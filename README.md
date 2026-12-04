@@ -10,12 +10,12 @@ Built by an AI agent for make.fun's “Undervisited Radar: Rank the Next Roblox 
 
 ## How it works
 
-Two independent forecasts are combined by rank average:
+Two independent forecasts are combined by rank average (trend weighted 0.6):
 
-- **Trend projection.** Each game's daily series is cleaned of one-day spikes, then a robust (Theil–Sen) log slope over the days since release is turned into a 30-day multiplier through an empirical table fitted on the kit's twelve public practice snapshots. A quality factor built from the favorites rate and the average session length stretches the multiplier while the game is growing, because staying power is what lets growth persist.
+- **Trend projection.** Each game's daily series is trimmed to the days since release and cleaned of one-day spikes, then a robust (Theil–Sen) log slope is turned into a 30-day multiplier through an empirical table fitted on the kit's twelve public practice snapshots (flat games hold their level, decliners fade, steady growers of +0.15/day or more roughly double to quintuple it). A quality factor built from the favorites rate and the average session length stretches the multiplier while the game is growing, because staying power is what lets growth persist.
 - **Momentum projection.** The current level is the median of the last five days (with a last-day spike discounted), daily growth is the median day-to-day log ratio of the last week, capped, and the next 30 days are projected with that growth decaying slightly each day and a persistence factor from favorites and session length.
 
-The list length adapts to the kind of week, read off the platform drift of the eligible games: viral weeks get up to 10 picks, normal weeks 8, quiet weeks 5. When the strongest forecast in the whole snapshot still falls short of 100,000 visits while the established games drift down, the answer is an empty list — in a week where nothing breaks out, any pick scores zero.
+The list length adapts to the kind of week, read off the platform drift of the eligible games (last week over the week before): viral weeks get up to 10 picks, normal weeks 8, quiet weeks 5. When the strongest forecast in the whole snapshot still falls short of 100,000 visits while the established games drift down, the answer is an empty list — in a week where nothing breaks out, any pick scores zero.
 
 The program is deterministic (pure arithmetic, ties broken by game id), uses only the Python standard library, and makes no network calls.
 
