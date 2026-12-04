@@ -123,6 +123,9 @@ def staying_power(fav_rate, session_min, growth):
     """
     q = 0.6 + 6.0 * fav_rate + 0.02 * (session_min - 13.0)
     q = max(0.5, min(1.5, q))
+    # Quality only stretches the forecast for games already growing:
+    # the weight ramps from 0 at flat to 1 at +0.15/day log slope, the
+    # growth table's steady-grower bucket.
     weight = min(1.0, max(0.0, growth / 0.15))
     return 1.0 + (q - 1.0) * weight
 
